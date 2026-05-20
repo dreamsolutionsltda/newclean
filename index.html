@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NW Cleaning Services – Professional House Cleaning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b3e;
+    --blue: #1a3a8f;
+    --sky: #2d7dd2;
+    --ice: #e8f4fd;
+    --purple: #7c3aed;
+    --pink: #ec4899;
+    --grad: linear-gradient(135deg, #7c3aed 0%, #2d7dd2 50%, #ec4899 100%);
+    --grad2: linear-gradient(135deg, #1a3a8f 0%, #2d7dd2 100%);
+    --white: #ffffff;
+    --off: #f8faff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: rgba(45,125,210,0.15);
+    --glass: rgba(255,255,255,0.08);
+    --shadow: 0 20px 60px rgba(13,27,62,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(1rem, 5vw, 4rem);
+    height: 70px;
+    background: rgba(13,27,62,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.3s ease;
+  }
+  nav.scrolled {
+    height: 60px;
+    background: rgba(13,27,62,0.98);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+  }
+  .nav-logo {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--grad);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800; color: white;
+    flex-shrink: 0;
+  }
+  .nav-brand-text {
+    display: flex; flex-direction: column; line-height: 1.1;
+  }
+  .nav-brand-text span:first-child {
+    font-size: 0.72rem; font-weight: 500; color: rgba(255,255,255,0.6);
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .nav-brand-text span:last-child {
+    font-size: 1.05rem; font-weight: 800; color: white; letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem;
+    font-weight: 500; letter-spacing: 0.02em; transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 2px; background: var(--grad); border-radius: 2px;
+    transform: scaleX(0); transition: transform 0.25s ease;
+  }
+  .nav-links a:hover { color: white; }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: var(--grad); color: white; border: none; cursor: pointer;
+    padding: 0.55rem 1.4rem; border-radius: 50px; font-size: 0.85rem;
+    font-weight: 700; letter-spacing: 0.03em; transition: all 0.25s ease;
+    text-decoration: none; white-space: nowrap;
+    box-shadow: 0 4px 15px rgba(124,58,237,0.35);
+  }
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(124,58,237,0.5);
+  }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    background: none; border: none; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px; background: white;
+    border-radius: 2px; transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    background: var(--navy);
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+    padding: 100px clamp(1rem, 6vw, 5rem) 60px;
+  }
+
+  /* Fluid wave SVG background */
+  .hero-waves {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .hero-waves svg { width: 100%; height: 100%; position: absolute; }
+
+  /* Animated floating orbs */
+  .orb {
+    position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.35;
+    animation: float 8s ease-in-out infinite alternate;
+  }
+  .orb1 { width: 500px; height: 500px; right: -100px; top: -80px;
+    background: radial-gradient(circle, #7c3aed, transparent 70%); animation-delay: 0s; }
+  .orb2 { width: 400px; height: 400px; right: 200px; bottom: -80px;
+    background: radial-gradient(circle, #2d7dd2, transparent 70%); animation-delay: -3s; }
+  .orb3 { width: 300px; height: 300px; left: -50px; top: 40%;
+    background: radial-gradient(circle, #ec4899, transparent 70%); animation-delay: -6s; opacity: 0.2;}
+  @keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, -30px) scale(1.08); }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 620px;
+    animation: heroIn 0.9s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px; padding: 6px 16px;
+    color: rgba(255,255,255,0.9); font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: heroIn 0.9s 0.1s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .hero-badge::before {
+    content: '✦'; background: var(--grad); -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; font-size: 0.9rem;
+  }
+
+  .hero-h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700; line-height: 1.12;
+    color: white; margin-bottom: 1.25rem;
+    animation: heroIn 0.9s 0.2s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .hero-h1 em {
+    font-style: italic; font-weight: 300;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem; color: rgba(255,255,255,0.68); line-height: 1.7;
+    margin-bottom: 2.2rem; font-weight: 400;
+    animation: heroIn 0.9s 0.3s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: heroIn 0.9s 0.4s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .btn-primary {
+    background: var(--grad); color: white; border: none; cursor: pointer;
+    padding: 0.9rem 2rem; border-radius: 50px; font-size: 1rem;
+    font-weight: 700; letter-spacing: 0.02em; transition: all 0.3s ease;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 0 8px 30px rgba(124,58,237,0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(124,58,237,0.55);
+  }
+  .btn-secondary {
+    background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.25);
+    cursor: pointer; padding: 0.9rem 2rem; border-radius: 50px; font-size: 1rem;
+    font-weight: 600; transition: all 0.3s ease; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px; backdrop-filter: blur(10px);
+  }
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.18); transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem; flex-wrap: wrap;
+    animation: heroIn 0.9s 0.5s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num {
+    font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 700; color: white; line-height: 1;
+  }
+  .stat-num span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); font-weight: 500; margin-top: 2px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* Hero visual side */
+  .hero-visual {
+    position: absolute; right: clamp(2rem, 8vw, 8rem); top: 50%;
+    transform: translateY(-50%);
+    width: min(480px, 44vw);
+    animation: heroIn 0.9s 0.3s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .hero-card-stack { position: relative; }
+  .hcard {
+    border-radius: 20px; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    position: relative;
+  }
+  .hcard-main {
+    background: linear-gradient(160deg, #1a3a8f 0%, #0d1b3e 100%);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 2rem;
+    animation: float 6s ease-in-out infinite alternate;
+  }
+  .hcard-main .card-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: var(--grad); display: flex; align-items: center;
+    justify-content: center; font-size: 1.6rem; margin-bottom: 1rem;
+  }
+  .hcard-main h3 { color: white; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .hcard-main p { color: rgba(255,255,255,0.6); font-size: 0.85rem; line-height: 1.5; }
+  .hcard-float {
+    position: absolute;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(20px);
+    border-radius: 14px; padding: 1rem 1.2rem;
+    border: 1px solid rgba(255,255,255,0.6);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  }
+  .hcard-float1 {
+    bottom: -24px; right: -24px;
+    display: flex; align-items: center; gap: 10px;
+    animation: float 5s 2s ease-in-out infinite alternate;
+  }
+  .hcard-float2 {
+    top: -20px; left: -20px;
+    animation: float 7s 1s ease-in-out infinite alternate-reverse;
+  }
+  .float-icon { font-size: 1.4rem; }
+  .float-text { display: flex; flex-direction: column; }
+  .float-text strong { font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+  .float-text span { font-size: 0.72rem; color: var(--muted); }
+  .rating-stars { color: #f59e0b; font-size: 0.85rem; letter-spacing: 1px; }
+  .cleaning-icon-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 8px; margin-top: 1.5rem;
+  }
+  .cig {
+    aspect-ratio: 1; border-radius: 10px; background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    transition: transform 0.3s; cursor: default;
+  }
+  .cig:hover { transform: scale(1.15); }
+
+  /* ── WAVE DIVIDER ── */
+  .wave-divider { line-height: 0; background: var(--navy); }
+  .wave-divider svg { display: block; width: 100%; }
+
+  /* ── SERVICES ── */
+  #services {
+    padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 6vw, 5rem);
+    background: var(--off);
+    position: relative;
+  }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--purple);
+    margin-bottom: 0.75rem;
+  }
+  .section-label::before, .section-label::after {
+    content: ''; width: 24px; height: 2px; background: var(--grad); border-radius: 2px;
+  }
+  .section-h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+    color: var(--navy); line-height: 1.15; margin-bottom: 1rem;
+  }
+  .section-h2 em {
+    font-style: italic; font-weight: 300;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .section-sub {
+    color: var(--muted); font-size: 1.05rem; line-height: 1.7; max-width: 500px;
+  }
+  .section-head { text-align: center; margin-bottom: 3.5rem; }
+  .section-head .section-sub { margin: 0 auto; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .service-card {
+    background: white;
+    border-radius: 20px; padding: 2rem;
+    border: 1px solid var(--border);
+    transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+    position: relative; overflow: hidden;
+    cursor: default;
+  }
+  .service-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--grad); opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-card.featured {
+    background: var(--navy);
+    border-color: transparent;
+    box-shadow: 0 20px 50px rgba(13,27,62,0.25);
+  }
+  .service-card.featured::before { opacity: 1; }
+  .service-card.featured .service-name { color: white; }
+  .service-card.featured .service-desc { color: rgba(255,255,255,0.65); }
+  .service-card.featured .service-tags span {
+    background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.8);
+  }
+
+  .svc-icon-wrap {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: var(--ice); display: flex; align-items: center;
+    justify-content: center; font-size: 1.6rem; margin-bottom: 1.25rem;
+    transition: transform 0.3s;
+  }
+  .service-card.featured .svc-icon-wrap { background: rgba(255,255,255,0.12); }
+  .service-card:hover .svc-icon-wrap { transform: scale(1.1) rotate(-5deg); }
+
+  .service-name { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.6rem; }
+  .service-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.1rem; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .service-tags span {
+    font-size: 0.72rem; font-weight: 600; padding: 3px 10px; border-radius: 50px;
+    background: var(--ice); color: var(--blue); letter-spacing: 0.03em;
+  }
+
+  /* ── WHY US ── */
+  #why {
+    padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 6vw, 5rem);
+    background: white;
+  }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto;
+  }
+  .why-features { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 2rem; }
+  .why-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem 1.4rem; border-radius: 14px;
+    background: var(--off); border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .why-item:hover { transform: translateX(6px); box-shadow: 0 8px 25px rgba(45,125,210,0.1); }
+  .why-item-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--grad); display: flex; align-items: center;
+    justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+  }
+  .why-item-text h4 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.3rem; }
+  .why-item-text p { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+
+  .why-visual {
+    position: relative;
+  }
+  .why-big-card {
+    background: var(--navy);
+    border-radius: 24px; padding: 2.5rem;
+    position: relative; overflow: hidden;
+    box-shadow: 0 30px 70px rgba(13,27,62,0.25);
+  }
+  .why-big-card::before {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 220px; height: 220px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,0.4), transparent 70%);
+  }
+  .why-big-card::after {
+    content: ''; position: absolute; bottom: -30px; left: -30px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(45,125,210,0.35), transparent 70%);
+  }
+  .wbc-inner { position: relative; z-index: 1; }
+  .wbc-inner h3 {
+    font-family: 'Fraunces', serif; color: white; font-size: 1.5rem;
+    font-weight: 700; margin-bottom: 0.5rem;
+  }
+  .wbc-inner p { color: rgba(255,255,255,0.65); font-size: 0.9rem; margin-bottom: 2rem; }
+  .wbc-checkmarks { display: flex; flex-direction: column; gap: 0.7rem; }
+  .wbc-check {
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.85); font-size: 0.88rem; font-weight: 500;
+  }
+  .wbc-check::before {
+    content: '✓'; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--grad); display: flex; align-items: center;
+    justify-content: center; font-size: 0.7rem; font-weight: 800;
+    color: white; flex-shrink: 0;
+  }
+  .why-float-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: white; border-radius: 16px; padding: 1rem 1.4rem;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    display: flex; align-items: center; gap: 10px;
+    border: 1px solid var(--border);
+    z-index: 2;
+  }
+  .wfb-icon { font-size: 1.8rem; }
+  .wfb-text strong { display: block; font-size: 1rem; color: var(--navy); font-weight: 800; }
+  .wfb-text span { font-size: 0.75rem; color: var(--muted); }
+
+  /* ── BOOKING ── */
+  #book {
+    padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 6vw, 5rem);
+    background: linear-gradient(160deg, var(--navy) 0%, #1a2a6c 100%);
+    position: relative; overflow: hidden;
+  }
+  #book::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .book-wrap {
+    max-width: 860px; margin: 0 auto; position: relative; z-index: 1;
+  }
+  .book-header { text-align: center; margin-bottom: 3rem; }
+  .book-header .section-label { color: rgba(255,255,255,0.7); }
+  .book-header .section-label::before, .book-header .section-label::after { background: rgba(255,255,255,0.4); }
+  .book-header .section-h2 { color: white; }
+  .book-header .section-sub { color: rgba(255,255,255,0.65); margin: 0 auto; }
+
+  /* Multi-step form */
+  .form-steps {
+    display: flex; justify-content: center; align-items: center;
+    gap: 0; margin-bottom: 2.5rem;
+  }
+  .form-step {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; font-weight: 600;
+    color: rgba(255,255,255,0.4); padding: 0 1rem;
+  }
+  .form-step.active { color: white; }
+  .form-step.done { color: rgba(255,255,255,0.65); }
+  .step-num {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; font-weight: 700; transition: all 0.3s;
+  }
+  .form-step.active .step-num { background: var(--grad); border-color: transparent; color: white; }
+  .form-step.done .step-num { background: rgba(255,255,255,0.15); border-color: transparent; }
+  .step-connector { width: 40px; height: 2px; background: rgba(255,255,255,0.15); }
+  .step-connector.done { background: rgba(255,255,255,0.4); }
+
+  .form-panel {
+    background: rgba(255,255,255,0.07); backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 24px; padding: 2.5rem;
+  }
+  .form-step-content { display: none; }
+  .form-step-content.active { display: block; animation: fadeUp 0.4s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 1.2rem; }
+  .form-group label {
+    font-size: 0.83rem; font-weight: 600; color: rgba(255,255,255,0.8);
+    letter-spacing: 0.03em;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px; padding: 0.75rem 1rem;
+    color: white; font-size: 0.92rem; font-family: inherit;
+    transition: all 0.25s; outline: none; width: 100%;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: rgba(124,58,237,0.7);
+    background: rgba(255,255,255,0.12);
+    box-shadow: 0 0 0 3px rgba(124,58,237,0.2);
+  }
+  .form-group select option { background: var(--navy); color: white; }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .service-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .svc-opt {
+    border: 2px solid rgba(255,255,255,0.15); border-radius: 12px;
+    padding: 0.9rem 1rem; cursor: pointer; transition: all 0.25s;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.05);
+  }
+  .svc-opt:hover { border-color: rgba(124,58,237,0.5); background: rgba(124,58,237,0.1); }
+  .svc-opt.selected { border-color: var(--purple); background: rgba(124,58,237,0.2); }
+  .svc-opt .opt-icon { font-size: 1.3rem; }
+  .svc-opt .opt-name { font-size: 0.85rem; font-weight: 600; color: white; line-height: 1.3; }
+
+  .form-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; }
+  .btn-nav {
+    padding: 0.75rem 1.8rem; border-radius: 50px; font-size: 0.9rem; font-weight: 700;
+    cursor: pointer; border: none; transition: all 0.25s; font-family: inherit;
+  }
+  .btn-back {
+    background: rgba(255,255,255,0.1); color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .btn-back:hover { background: rgba(255,255,255,0.18); }
+  .btn-next { background: var(--grad); color: white; box-shadow: 0 6px 20px rgba(124,58,237,0.35); }
+  .btn-next:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(124,58,237,0.5); }
+
+  .success-msg {
+    text-align: center; padding: 2rem 0;
+    display: none;
+  }
+  .success-msg.show { display: block; animation: fadeUp 0.5s ease both; }
+  .success-icon { font-size: 4rem; margin-bottom: 1rem; }
+  .success-msg h3 { color: white; font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .success-msg p { color: rgba(255,255,255,0.65); font-size: 0.95rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #07101f;
+    padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 6vw, 5rem) 2rem;
+  }
+  .footer-banner {
+    background: var(--grad);
+    border-radius: 20px; padding: 2rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3.5rem;
+  }
+  .footer-banner h3 {
+    font-family: 'Fraunces', serif; font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-weight: 700; color: white; font-style: italic;
+  }
+  .footer-banner p { color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-top: 4px; }
+  .banner-action { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .banner-btn {
+    background: white; color: var(--purple); padding: 0.65rem 1.4rem;
+    border-radius: 50px; font-weight: 700; font-size: 0.88rem;
+    text-decoration: none; transition: all 0.25s; display: flex; align-items: center; gap: 6px;
+    white-space: nowrap;
+  }
+  .banner-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+  .banner-btn.outline {
+    background: rgba(255,255,255,0.15); color: white;
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 2.5rem;
+  }
+  .footer-col h4 {
+    color: white; font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 1.2rem; opacity: 0.9;
+  }
+  .footer-brand p { color: rgba(255,255,255,0.45); font-size: 0.87rem; line-height: 1.7; margin-top: 0.75rem; max-width: 300px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-col ul a:hover { color: white; }
+  .contact-items { display: flex; flex-direction: column; gap: 0.9rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.55); font-size: 0.85rem;
+  }
+  .contact-item a { color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
+  .contact-item a:hover { color: white; }
+  .contact-item .ci-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: rgba(255,255,255,0.08); display: flex; align-items: center;
+    justify-content: center; font-size: 0.9rem; flex-shrink: 0;
+  }
+  .social-row { display: flex; gap: 0.75rem; margin-top: 1rem; }
+  .social-btn {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 1.2rem; transition: all 0.25s;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.06);
+  }
+  .social-btn:hover { transform: translateY(-3px); }
+  .social-wa { color: #25d366; }
+  .social-wa:hover { background: rgba(37,211,102,0.15); border-color: rgba(37,211,102,0.3); }
+  .social-ms { color: #0084ff; }
+  .social-ms:hover { background: rgba(0,132,255,0.15); border-color: rgba(0,132,255,0.3); }
+  .social-em { color: rgba(255,255,255,0.6); }
+  .social-em:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.25); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1.5rem; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 0.75rem;
+  }
+  .footer-bottom p { color: rgba(255,255,255,0.3); font-size: 0.78rem; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .hero-visual { display: none; }
+    .hero-content { max-width: 100%; }
+    .why-grid { grid-template-columns: 1fr; }
+    .why-visual { order: -1; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: fixed; top: 70px; left: 0; right: 0; bottom: 0;
+      background: rgba(13,27,62,0.98); padding: 2rem;
+      gap: 1.5rem; align-items: flex-start;
+      backdrop-filter: blur(20px); z-index: 999;
+    }
+    .nav-links.open a { font-size: 1.2rem; color: white; }
+    .form-row { grid-template-columns: 1fr; }
+    .service-selector { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-banner { flex-direction: column; align-items: flex-start; }
+    .form-steps { gap: 0; }
+    .form-step span:not(.step-num) { display: none; }
+    .step-connector { width: 20px; }
+    .why-float-badge { display: none; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="nav-brand">
+    <div class="nav-logo">NW</div>
+    <div class="nav-brand-text">
+      <span>NW</span>
+      <span>Cleaning Services</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#book">Book Online</a></li>
+    <li><a href="#book" class="nav-cta">Get a Free Estimate</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Trusted · Reliable · Spotless</div>
+    <h1 class="hero-h1">Professional House Cleaning <em>You Can Trust</em></h1>
+    <p class="hero-sub">
+      From regular upkeep to deep cleans and move-out services — NW Cleaning Services delivers a sparkling clean home with every visit, guaranteed.
+    </p>
+    <div class="hero-actions">
+      <a href="#book" class="btn-primary">📅 Book a Cleaning</a>
+      <a href="tel:6824591822" class="btn-secondary">📞 (682) 459-1822</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num"><span>500</span>+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num"><span>5★</span></div>
+        <div class="stat-label">Rated Service</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num"><span>100</span>%</div>
+        <div class="stat-label">Satisfaction</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="hcard hcard-main">
+        <div class="card-icon">🏠</div>
+        <h3>Complete Home Cleaning</h3>
+        <p>Every corner, every surface — refreshed to perfection so you can relax.</p>
+        <div class="cleaning-icon-grid">
+          <div class="cig">🧹</div>
+          <div class="cig">🧽</div>
+          <div class="cig">🧴</div>
+          <div class="cig">✨</div>
+          <div class="cig">🪣</div>
+          <div class="cig">🫧</div>
+          <div class="cig">🧺</div>
+          <div class="cig">💎</div>
+        </div>
+      </div>
+      <div class="hcard-float hcard-float1">
+        <div class="float-icon">⭐</div>
+        <div class="float-text">
+          <strong>5-Star Rated</strong>
+          <div class="rating-stars">★★★★★</div>
+          <span>by 200+ clients</span>
+        </div>
+      </div>
+      <div class="hcard-float hcard-float2">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="float-icon">🛡️</div>
+          <div class="float-text">
+            <strong>Fully Insured</strong>
+            <span>Safe &amp; Professional</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#f8faff"/>
+  </svg>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-head">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-h2">Services Tailored<br>to <em>Every Home</em></h2>
+    <p class="section-sub">From routine cleans to specialty services — we handle it all with care, precision, and a personal touch.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="svc-icon-wrap">🧹</div>
+      <div class="service-name">Regular Cleaning</div>
+      <div class="service-desc">Consistent, reliable cleaning for everyday maintenance. We keep your home fresh, tidy, and ready for life — on whatever schedule works for you.</div>
+      <div class="service-tags"><span>Weekly</span><span>Bi-Weekly</span><span>Monthly</span></div>
+    </div>
+    <div class="service-card featured">
+      <div class="svc-icon-wrap">💎</div>
+      <div class="service-name">Deep Cleaning</div>
+      <div class="service-desc">A thorough, top-to-bottom clean targeting every corner, crevice, and surface. Ideal for seasonal refreshes or when your home needs extra love.</div>
+      <div class="service-tags"><span>Full Coverage</span><span>Popular</span></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon-wrap">📦</div>
+      <div class="service-name">Move In / Move Out</div>
+      <div class="service-desc">Starting fresh or leaving a great impression? Our move cleaning ensures the space is spotless — for you or the next occupant — inside and out.</div>
+      <div class="service-tags"><span>Turnover</span><span>Inspection-Ready</span></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon-wrap">🏡</div>
+      <div class="service-name">Airbnb / Vacation Rental</div>
+      <div class="service-desc">Fast turnovers, hotel-quality results. We ensure every guest walks into a pristine property, protecting your reviews and your reputation.</div>
+      <div class="service-tags"><span>Same-Day</span><span>5★ Standard</span></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon-wrap">🏗️</div>
+      <div class="service-name">Post Construction</div>
+      <div class="service-desc">Construction leaves a mess — we clean it up. Dust, debris, and residue removed entirely so your newly built or renovated space shines beautifully.</div>
+      <div class="service-tags"><span>Renovation</span><span>New Build</span></div>
+    </div>
+    <div class="service-card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--grad);border:none;">
+      <div style="font-size:2.5rem;margin-bottom:1rem;">✨</div>
+      <div class="service-name" style="color:white;font-size:1.2rem;">Free Estimate</div>
+      <div class="service-desc" style="color:rgba(255,255,255,0.75);">Not sure what you need? Call or text us — we'll assess your space and provide a free, no-obligation quote.</div>
+      <a href="tel:6824591822" class="btn-primary" style="margin-top:1.2rem;background:white;color:var(--purple);">📞 Call Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-grid">
+    <div>
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-h2">Clean Isn't Just a Service —<br>It's a <em>Promise</em></h2>
+      <p class="section-sub">Every visit is backed by our commitment to quality, reliability, and a genuinely personal touch.</p>
+      <div class="why-features">
+        <div class="why-item">
+          <div class="why-item-icon">🛡️</div>
+          <div class="why-item-text">
+            <h4>Fully Insured &amp; Background-Checked</h4>
+            <p>Your safety and peace of mind come first. Every cleaner is vetted, trained, and insured.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon">⏰</div>
+          <div class="why-item-text">
+            <h4>Always On Time, Every Time</h4>
+            <p>We respect your schedule. Punctual arrivals and efficient service — guaranteed.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon">🌿</div>
+          <div class="why-item-text">
+            <h4>Eco-Friendly Products</h4>
+            <p>Safe for your family, pets, and the planet. We use professional-grade, non-toxic solutions.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon">💬</div>
+          <div class="why-item-text">
+            <h4>Responsive &amp; Friendly Team</h4>
+            <p>Reach us by phone, text, WhatsApp, or Messenger. We respond fast and communicate clearly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <div class="why-big-card">
+        <div class="wbc-inner">
+          <h3>Our Cleaning Promise</h3>
+          <p>Every job, every time — NW Cleaning delivers excellence.</p>
+          <div class="wbc-checkmarks">
+            <div class="wbc-check">Detailed checklist for every service type</div>
+            <div class="wbc-check">Satisfaction guarantee — we make it right</div>
+            <div class="wbc-check">Consistent cleaners who know your home</div>
+            <div class="wbc-check">Flexible scheduling &amp; easy rebooking</div>
+            <div class="wbc-check">Transparent, flat-rate pricing — no surprises</div>
+            <div class="wbc-check">Professional, courteous, and discreet service</div>
+          </div>
+        </div>
+      </div>
+      <div class="why-float-badge">
+        <div class="wfb-icon">🏆</div>
+        <div class="wfb-text">
+          <strong>Top Rated</strong>
+          <span>in the DFW Area</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book">
+  <div class="book-wrap">
+    <div class="book-header">
+      <div class="section-label">Book Online</div>
+      <h2 class="section-h2">Schedule Your Clean<br>in <em>3 Easy Steps</em></h2>
+      <p class="section-sub">Fill in the form below and we'll confirm your appointment within 24 hours. It's that easy.</p>
+    </div>
+
+    <!-- Step indicators -->
+    <div class="form-steps">
+      <div class="form-step active" id="si1">
+        <div class="step-num">1</div>
+        <span>Your Info</span>
+      </div>
+      <div class="step-connector" id="sc1"></div>
+      <div class="form-step" id="si2">
+        <div class="step-num">2</div>
+        <span>Service</span>
+      </div>
+      <div class="step-connector" id="sc2"></div>
+      <div class="form-step" id="si3">
+        <div class="step-num">3</div>
+        <span>Schedule</span>
+      </div>
+    </div>
+
+    <div class="form-panel" id="bookingForm">
+      <!-- Step 1 -->
+      <div class="form-step-content active" id="step1">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" placeholder="e.g. Maria" id="fname">
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" placeholder="e.g. Silva" id="lname">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" placeholder="(682) 000-0000" id="phone">
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" placeholder="you@email.com" id="email">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Service Address *</label>
+          <input type="text" placeholder="123 Main St, City, TX 76000" id="address">
+        </div>
+        <div class="form-nav">
+          <div></div>
+          <button class="btn-nav btn-next" onclick="nextStep(1)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="form-step-content" id="step2">
+        <div class="form-group">
+          <label>Select a Service *</label>
+          <div class="service-selector">
+            <div class="svc-opt" onclick="selectSvc(this,'Regular Cleaning')">
+              <span class="opt-icon">🧹</span>
+              <span class="opt-name">Regular Cleaning</span>
+            </div>
+            <div class="svc-opt" onclick="selectSvc(this,'Deep Cleaning')">
+              <span class="opt-icon">💎</span>
+              <span class="opt-name">Deep Cleaning</span>
+            </div>
+            <div class="svc-opt" onclick="selectSvc(this,'Move In / Move Out')">
+              <span class="opt-icon">📦</span>
+              <span class="opt-name">Move In / Move Out</span>
+            </div>
+            <div class="svc-opt" onclick="selectSvc(this,'Airbnb / Vacation Rental')">
+              <span class="opt-icon">🏡</span>
+              <span class="opt-name">Airbnb / Vacation Rental</span>
+            </div>
+            <div class="svc-opt" onclick="selectSvc(this,'Post Construction')">
+              <span class="opt-icon">🏗️</span>
+              <span class="opt-name">Post Construction</span>
+            </div>
+            <div class="svc-opt" onclick="selectSvc(this,'Not Sure / Need Estimate')">
+              <span class="opt-icon">✨</span>
+              <span class="opt-name">Not Sure — Need Estimate</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-row" style="margin-top:1rem;">
+          <div class="form-group">
+            <label>Home Size (sq ft)</label>
+            <select id="homesize">
+              <option value="">Select size</option>
+              <option>Under 1,000 sq ft</option>
+              <option>1,000 – 1,500 sq ft</option>
+              <option>1,500 – 2,500 sq ft</option>
+              <option>2,500 – 3,500 sq ft</option>
+              <option>3,500+ sq ft</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Bedrooms / Bathrooms</label>
+            <select id="beds">
+              <option value="">Select</option>
+              <option>1 Bed / 1 Bath</option>
+              <option>2 Bed / 1 Bath</option>
+              <option>2 Bed / 2 Bath</option>
+              <option>3 Bed / 2 Bath</option>
+              <option>4+ Bed / 2+ Bath</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-nav btn-back" onclick="prevStep(2)">← Back</button>
+          <button class="btn-nav btn-next" onclick="nextStep(2)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="form-step-content" id="step3">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Date *</label>
+            <input type="date" id="prefdate">
+          </div>
+          <div class="form-group">
+            <label>Preferred Time</label>
+            <select id="preftime">
+              <option value="">Any time</option>
+              <option>Morning (8am – 12pm)</option>
+              <option>Afternoon (12pm – 4pm)</option>
+              <option>Late Afternoon (4pm – 6pm)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Frequency</label>
+          <select id="freq">
+            <option>One-Time</option>
+            <option>Weekly</option>
+            <option>Bi-Weekly</option>
+            <option>Monthly</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Special Requests or Notes</label>
+          <textarea placeholder="Pets, allergies, specific areas to focus on, gate codes, etc." id="notes"></textarea>
+        </div>
+        <div class="form-group">
+          <label>How did you hear about us?</label>
+          <select id="hear">
+            <option value="">Select</option>
+            <option>WhatsApp / Messenger</option>
+            <option>Flyer</option>
+            <option>Word of Mouth</option>
+            <option>Google Search</option>
+            <option>Social Media</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-nav">
+          <button class="btn-nav btn-back" onclick="prevStep(3)">← Back</button>
+          <button class="btn-nav btn-next" onclick="submitForm()">✅ Request Booking</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="success-msg" id="successMsg">
+      <div class="success-icon">🎉</div>
+      <h3>Booking Request Sent!</h3>
+      <p>Thank you! We received your request and will contact you within 24 hours to confirm your appointment.<br><br>
+        Questions? Call or text us at <a href="tel:6824591822" style="color:#7c3aed;font-weight:700;">(682) 459-1822</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-banner">
+    <div>
+      <h3>📞 Call or Text for a FREE ESTIMATE!</h3>
+      <p>Fast response · No obligation · Friendly service</p>
+    </div>
+    <div class="banner-action">
+      <a href="tel:6824591822" class="banner-btn">📞 (682) 459-1822</a>
+      <a href="https://wa.me/16824591822" target="_blank" class="banner-btn outline">💬 WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.5rem;">
+        <div class="nav-logo" style="width:42px;height:42px;font-size:1.1rem;">NW</div>
+        <span style="color:white;font-size:1.05rem;font-weight:800;letter-spacing:0.02em;">NW CLEANING SERVICES</span>
+      </div>
+      <p>Professional house cleaning for the DFW area. Reliable, trustworthy, and sparkling clean — every time.</p>
+      <div class="social-row" style="margin-top:1.2rem;">
+        <a href="https://wa.me/16824591822" target="_blank" class="social-btn social-wa" title="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="https://m.me/nwcleaningservices" target="_blank" class="social-btn social-ms" title="Messenger">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 4.974 0 11.111c0 3.498 1.744 6.614 4.469 8.652V24l4.088-2.242c1.092.3 2.246.464 3.443.464 6.627 0 12-4.975 12-11.111S18.627 0 12 0zm1.191 14.963l-3.055-3.26-5.963 3.26L10.732 8.6l3.131 3.26 5.887-3.26-6.559 6.363z"/></svg>
+        </a>
+        <a href="mailto:nwcleaningservices2024@gmail.com" class="social-btn social-em" title="Email">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Regular Cleaning</a></li>
+        <li><a href="#services">Deep Cleaning</a></li>
+        <li><a href="#services">Move In / Move Out</a></li>
+        <li><a href="#services">Airbnb Cleaning</a></li>
+        <li><a href="#services">Post Construction</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="ci-icon">👩</div>
+          <span>Nadjla Oliveira</span>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📞</div>
+          <a href="tel:6824591822">(682) 459-1822</a>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <a href="mailto:nwcleaningservices2024@gmail.com" style="word-break:break-all;font-size:0.78rem;">nwcleaningservices2024@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">💬</div>
+          <a href="https://wa.me/16824591822" target="_blank">WhatsApp Us</a>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">💬</div>
+          <a href="https://m.me/nwcleaningservices" target="_blank">Message on Messenger</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2024 NW Cleaning Services · Nadjla Oliveira · All Rights Reserved</p>
+    <p style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;">✨ Trusted · Reliable · Spotless</p>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.querySelectorAll('#navLinks a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // Multi-step form
+  let currentStep = 1;
+  let selectedService = '';
+
+  function showStep(n) {
+    document.querySelectorAll('.form-step-content').forEach(el => el.classList.remove('active'));
+    document.getElementById('step' + n).classList.add('active');
+
+    // Update step indicators
+    for (let i = 1; i <= 3; i++) {
+      const si = document.getElementById('si' + i);
+      si.classList.remove('active', 'done');
+      if (i === n) si.classList.add('active');
+      if (i < n) si.classList.add('done');
+      if (i < 3) {
+        const sc = document.getElementById('sc' + i);
+        sc.classList.toggle('done', i < n);
+      }
+    }
+    currentStep = n;
+  }
+
+  function nextStep(from) {
+    if (from === 1) {
+      const fname = document.getElementById('fname').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const addr = document.getElementById('address').value.trim();
+      if (!fname || !phone || !email || !addr) {
+        alert('Please fill in all required fields before continuing.');
+        return;
+      }
+    }
+    if (from === 2 && !selectedService) {
+      alert('Please select a service type.');
+      return;
+    }
+    showStep(from + 1);
+  }
+
+  function prevStep(from) { showStep(from - 1); }
+
+  function selectSvc(el, name) {
+    document.querySelectorAll('.svc-opt').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedService = name;
+  }
+
+  function submitForm() {
+    const date = document.getElementById('prefdate').value;
+    if (!date) { alert('Please select a preferred date.'); return; }
+    document.getElementById('bookingForm').style.display = 'none';
+    document.querySelector('.form-steps').style.display = 'none';
+    document.getElementById('successMsg').classList.add('show');
+  }
+
+  // Set min date to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('prefdate').min = today;
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 80;
+        window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
